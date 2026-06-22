@@ -44,7 +44,7 @@ The application is architected using a multi-file OOP structure, separating conc
 ## 🚀 How to Run Locally
 
 ### Prerequisites
-1. **Visual Studio 2022** (Desktop development with C++ workload installed).
+1. **Visual Studio 2026** (Desktop development with C++ workload installed).
 2. **PostgreSQL** and **pgAdmin 4** installed.
 3. **vcpkg** (Microsoft C++ Package Manager) installed.
 
