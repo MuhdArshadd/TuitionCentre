@@ -1,0 +1,18 @@
+# Visual Studio cache/options directory
+.vs/
+
+# Compiled Object files, Static and Dynamic libs (Shared Archives)
+*.obj
+*.exe
+*.pdb
+*.user
+*.ilk
+*.suo
+*.dll
+*.lib
+
+# Build results
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
