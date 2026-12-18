@@ -9,6 +9,12 @@ This Tuition Centre Management System is a robust Command Line Interface (CLI) a
 
 The system addresses operational inefficiencies faced by tuition centers by streamlining student enrollment, tutor assignments, fee management, and feedback collection.
 
+## Browser demo
+
+[Open the live demo](https://tuitioncentre-demo.vercel.app/). Type menu numbers on desktop or tap options on mobile. The demo simulates student, tutor, and admin workflows with fictional records. A refresh restores the starting data.
+
+To run the demo locally, serve `web-demo/` over HTTP, for example with `python -m http.server 8000 --directory web-demo`, and open http://localhost:8000/.
+
 ## ✨ Key Features & Modules
 
 The application is architected using a multi-file OOP structure, separating concerns across several core modules:

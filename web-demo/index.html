@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101820">
+  <meta name="description" content="Try the Tuition Centre Management System in a browser terminal.">
+  <title>Tuition Centre · Interactive CLI Demo</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="mast">
+      <div class="brand"><span class="mark" aria-hidden="true">&gt;_</span> TUITION CENTRE</div>
+      <button type="button" id="reset">Reset demo</button>
+    </header>
+    <section class="intro">
+      <h1>Tuition Centre<br>Management System</h1>
+      <p>Run a tuition centre from your browser terminal.</p>
+    </section>
+    <div class="workspace">
+      <section class="terminal" aria-labelledby="screen-title">
+        <div class="bar"><span class="indicator"></span><span id="location">centre / main</span></div>
+        <div class="screen">
+          <h2 id="screen-title" tabindex="-1"></h2>
+          <p id="notice" role="status"></p>
+          <div id="output"></div>
+          <ol id="choices"></ol>
+          <form id="prompt">
+            <label for="command" id="prompt-label">Enter an option</label>
+            <div class="command-line"><span aria-hidden="true">$</span><input id="command" autocomplete="off" autocapitalize="off" spellcheck="false"><button type="submit">Enter <span aria-hidden="true">↵</span></button></div>
+            <button type="button" id="cancel" hidden>Cancel input</button>
+          </form>
+        </div>
+      </section>
+      <aside>
+        <h2>Using the demo</h2>
+        <p class="desktop-tip">Type a menu number and press Enter. Type <kbd>back</kbd> to cancel a text prompt.</p>
+        <p class="mobile-tip">Tap menu options. Use your keyboard when asked to enter details.</p>
+        <dl>
+          <dt>Student</dt><dd>Enrol, view your timetable, pay fees and leave feedback.</dd>
+          <dt>Tutor</dt><dd>View assigned classes, student rosters and feedback.</dd>
+          <dt>Admin</dt><dd>Manage subjects and account status.</dd>
+        </dl>
+        <p class="privacy">Fictional records. Changes last until refresh or reset. Use sample details only.</p>
+      </aside>
+    </div>
+    <footer><a href="https://github.com/MuhdArshadd/TuitionCentre">View C++ source on GitHub ↗</a></footer>
+  </main>
+</body>
+</html>
