@@ -1,69 +1,127 @@
 :root {
   color-scheme: dark;
-  font-family: system-ui, sans-serif;
-  background: #101820;
-  color: #eaf0ee;
-  --muted: #aebfbe;
-  --accent: #96f5c7;
-  --line: #31424b;
-  --mono: "Cascadia Mono", "SFMono-Regular", Consolas, monospace;
+  background: #000;
+  color: #ccc;
+  font: 1rem/1.5 Consolas, "Lucida Console", "Courier New", monospace;
 }
+
 * { box-sizing: border-box; }
+
 body { margin: 0; }
-button, input { font: inherit; }
-button, a { -webkit-tap-highlight-color: transparent; }
-button { cursor: pointer; }
-button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-button[hidden], form[hidden] { display: none; }
-.shell { max-width: 1180px; margin: auto; padding: 0 clamp(16px, 5vw, 56px); }
-.mast { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); padding: 19px 0; gap: 12px; }
-.brand, .bar, label, footer, .choices, #choices, #output { font-family: var(--mono); }
-.brand { font-size: .82rem; font-weight: 700; letter-spacing: .08em; display: flex; gap: 10px; align-items: center; }
-.mark { color: #111b20; background: var(--accent); padding: 6px; border-radius: 4px; }
-#reset, #cancel { background: transparent; color: var(--muted); border: 1px solid var(--line); padding: 10px; border-radius: 6px; }
-.intro { padding: clamp(28px, 5vw, 58px) 0 26px; }
-h1 { margin: 0; font-size: clamp(2rem, 6vw, 4.4rem); line-height: 1.04; letter-spacing: -.055em; }
-.intro p { color: var(--muted); margin: 16px 0 0; }
-.workspace { display: grid; grid-template-columns: minmax(0, 1fr) minmax(200px, 27%); gap: 24px; align-items: start; }
-.terminal { background: #131e26; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
-.bar { display: flex; align-items: center; gap: 10px; padding: 14px 20px; background: #1c2b34; color: var(--muted); font-size: .8rem; }
-.indicator { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
-.screen { padding: clamp(14px, 3vw, 28px); min-height: 340px; }
-h2 { margin: 0; }
-.screen h2 { color: var(--accent); font: 700 clamp(1.1rem, 3vw, 1.45rem) var(--mono); overflow-wrap: anywhere; }
-.screen h2:focus { outline: none; }
-#notice { color: var(--accent); }
-#notice[data-error="true"] { color: #ffc4aa; }
-#notice:empty, #choices:empty, #output:empty { display: none; }
-#output { margin-top: 16px; display: grid; gap: 9px; overflow-wrap: anywhere; }
-.record { background: #1a2932; padding: 12px; border-radius: 6px; }
-.record strong, .record span { display: block; }
-.record span { color: var(--muted); margin-top: 4px; }
-#choices { padding-left: 2ch; margin: 20px 0; }
-#choices li { padding: 5px 0 5px 8px; }
-#choices li::marker { color: var(--accent); }
-.choice-button, .mobile-tip, #cancel { display: none; }
-#prompt { margin-top: 22px; }
-label { color: var(--muted); font-size: .85rem; }
-.command-line { display: flex; align-items: center; gap: 10px; padding: 8px; border: 1px solid var(--line); border-radius: 6px; margin-top: 7px; background: #101820; color: var(--accent); }
-.command-line input { flex: 1; min-width: 0; padding: 6px; color: #eaf0ee; background: transparent; border: 0; font: 1rem var(--mono); }
-.command-line button { background: var(--accent); color: #111b20; border: 0; border-radius: 4px; padding: 9px 13px; font-weight: 700; }
-aside { border: 1px solid var(--line); padding: 19px; border-radius: 12px; }
-aside h2 { font-size: 1rem; }
-aside p, dd { font-size: .875rem; line-height: 1.55; color: var(--muted); }
-dt { color: var(--accent); font-weight: 600; margin-top: 12px; }
-dd { margin: 2px 0 0; }
-.privacy { border-top: 1px solid var(--line); padding-top: 12px; margin-bottom: 0; }
-footer { padding: 22px 0 32px; font-size: .82rem; }
-footer a { color: var(--accent); }
+
+.console {
+  padding: clamp(10px, 2vw, 24px);
+  overflow-wrap: anywhere;
+}
+
+h1, h2, p { margin: 0; }
+h1, h2 { font: inherit; }
+.launch-command { margin-bottom: 1em; }
+.screen { margin-block: 1.5em; }
+
+h2::before, h2::after {
+  content: "*******************************************" / "";
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+h2:focus { outline: none; }
+
+#notice, #output, #choices { margin-top: 1em; }
+#notice:empty, #output:empty, #choices:empty { display: none; }
+
+#choices {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 0;
+}
+
+.record + .record { margin-top: .5em; }
+
+#prompt { margin-top: 1em; }
+
+.command-line {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 .6ch;
+}
+
+.command-line label::after { content: ">"; }
+
+input, button, a {
+  color: inherit;
+  font: inherit;
+}
+
+input, button {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+input {
+  width: 24ch;
+  min-width: 10ch;
+  max-width: 100%;
+  padding: 0;
+  caret-color: currentColor;
+}
+
+button {
+  padding: 0;
+  cursor: pointer;
+}
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 2ch;
+}
+
+footer button, #cancel, .command-line button { text-decoration: underline; }
+
+input:focus { outline: 0; }
+
+input:focus-visible { box-shadow: 0 1px currentColor; }
+
+button:focus-visible, a:focus-visible {
+  outline: 1px dashed currentColor;
+  outline-offset: 2px;
+}
+
+.choice-button, .touch-hint, .command-line button, #cancel { display: none; }
+
 @media (max-width: 700px), (pointer: coarse) {
-  .workspace { grid-template-columns: 1fr; gap: 14px; }
-  .screen { min-height: 0; }
-  .desktop-choice, .desktop-tip, #prompt[data-mode="menu"] { display: none; }
-  .mobile-tip, #cancel:not([hidden]) { display: block; }
-  #cancel { margin-top: 12px; }
-  #choices { list-style: none; padding: 0; display: grid; gap: 8px; }
-  #choices li { padding: 0; }
-  .choice-button { display: flex; width: 100%; align-items: center; gap: 12px; text-align: left; min-height: 46px; color: inherit; border: 1px solid var(--line); background: #1a2932; padding: 10px; border-radius: 6px; overflow-wrap: anywhere; }
-  .choice-button span { color: var(--accent); }
+  .desktop-choice, #prompt[data-mode="menu"] { display: none; }
+  #choices:not(:empty) { margin-top: 0; }
+  .screen:has(#choices:not(:empty)) .touch-hint {
+    display: block;
+    margin-top: 1em;
+  }
+  .choice-button {
+    display: flex;
+    align-items: baseline;
+    gap: .6ch;
+    width: 100%;
+    min-height: 44px;
+    padding-block: 10px;
+    text-align: left;
+  }
+  .choice-button span:first-child { flex: none; }
+  .choice-button:active { background: #ccc; color: #000; }
+  .command-line label { width: 100%; }
+  .command-line input {
+    flex: 1;
+    border-bottom: 1px solid currentColor;
+  }
+  .command-line button, #cancel:not([hidden]) { display: inline-block; }
+  .command-line button, #cancel, footer button, footer a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  #cancel[hidden] { display: none; }
 }

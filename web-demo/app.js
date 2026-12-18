@@ -54,18 +54,13 @@ function message(text, error = false) {
 function menu(heading, items, records = [], status = "") {
   entry = undefined;
   options = items;
-  byId("location").textContent = "centre / " + role;
   title.textContent = heading;
   message(status);
   output.replaceChildren();
   for (const [name, detail] of records) {
     const row = document.createElement("div");
     row.className = "record";
-    const strong = document.createElement("strong");
-    strong.textContent = name;
-    const span = document.createElement("span");
-    span.textContent = detail;
-    row.append(strong, span);
+    row.textContent = name + " : " + detail;
     output.append(row);
   }
   choices.replaceChildren();
@@ -73,19 +68,21 @@ function menu(heading, items, records = [], status = "") {
     const row = document.createElement("li");
     const desktop = document.createElement("span");
     desktop.className = "desktop-choice";
-    desktop.textContent = label;
+    desktop.textContent = (index + 1) + "-" + label;
     const button = document.createElement("button");
     button.type = "button";
     button.className = "choice-button";
     const number = document.createElement("span");
-    number.textContent = String(index + 1).padStart(2, "0");
+    number.textContent = (index + 1) + "-";
     number.setAttribute("aria-hidden", "true");
-    button.append(number, document.createTextNode(label));
+    const caption = document.createElement("span");
+    caption.textContent = label;
+    button.append(number, caption);
     button.addEventListener("click", () => run());
     row.append(desktop, button);
     choices.append(row);
   });
-  configurePrompt("menu", "Enter an option", "numeric");
+  configurePrompt("menu", "Select option", "numeric");
   if (tapLayout.matches) title.focus();
   else input.focus();
 }
